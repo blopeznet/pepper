@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1117" />
+    <meta name="description" content="P.E.P.P.E.R: Marvel news, character wiki and photo gallery." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // apply saved theme before first paint (no flash)
+      try {
+        var t = localStorage.getItem('pepper-theme')
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
+      } catch (e) {}
+    </script>
+    <title>P.E.P.P.E.R</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

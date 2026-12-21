@@ -1,75 +1,125 @@
-# **P.E.P.P.E.R :**
+# P.E.P.P.E.R
 
-This app is a personal proyect from use Xamarin Forms into mobile app. This app displays a  lot of information from marvel universe, using Marvel API, Tumblr, Wikia, and Rss sources. **This is a personal proyect for share and learn, not for commercial use.**
+🇬🇧 English · [🇪🇸 Español](README.es.md)
 
-Some screenshots [here](https://github.com/blopeznet/pepper/tree/master/Images "here"). 
-(Most of screenshots are from Android emulator, but app works on iOS and UWP)
+**Live demo: <https://blopeznet.github.io/pepper/>**
 
-<table border="0">
-<tr>
-<th>
-<img src="https://github.com/blopeznet/pepper/blob/master/Images/01_Main.png" width="188" height="334"/>
-</th>
-<th>
-<img src="https://github.com/blopeznet/pepper/blob/master/Images/04_Result_Marvel_Wikia%20(iOS).png" width="188" height="334"/>
-</th>
-<th>
-<img src="https://github.com/blopeznet/pepper/blob/master/Images/06_Marvel_Detail_Char.png" width="188" height="334"/>
-</th>
-<th>
-<img src="https://github.com/blopeznet/pepper/blob/master/Images/08_Result_Marvel_Tumblr%20(iOS).png" width="188" height="334"/>
-</th>
-</tr>
-<table/>
+Marvel news, a character wiki with voice search, and a photo gallery. A responsive web app (phone, tablet, desktop) with light/dark themes and English/Spanish UI, built with **Vue 3 + JavaScript + Vite**.
 
-Features:
+This is a personal, non-commercial project for learning and sharing. Marvel and its characters belong to their owners. It is the web port of an older Xamarin.Forms app (still available in the git tag `xamarin-legacy`).
 
-- Marvel API integration
-  Display information from searched characters and comics with cover related
-  from Marvel�s API.
+| | Desktop | Tablet | Mobile |
+|---|---|---|---|
+| Home | <img src="docs/screenshots/en/desktop-home.jpg" width="300"> | <img src="docs/screenshots/en/tablet-home.jpg" width="200"> | <img src="docs/screenshots/en/mobile-home.jpg" width="130"> |
+| Voice search | <img src="docs/screenshots/en/desktop-voice.jpg" width="300"> | <img src="docs/screenshots/en/tablet-voice.jpg" width="200"> | <img src="docs/screenshots/en/mobile-voice.jpg" width="130"> |
+| Character detail | <img src="docs/screenshots/en/desktop-detail.jpg" width="300"> | <img src="docs/screenshots/en/tablet-detail.jpg" width="200"> | <img src="docs/screenshots/en/mobile-detail.jpg" width="130"> |
+| Summary (comic style) | <img src="docs/screenshots/en/desktop-summary.jpg" width="300"> | <img src="docs/screenshots/en/tablet-summary.jpg" width="200"> | <img src="docs/screenshots/en/mobile-summary.jpg" width="130"> |
+| Gallery cards | <img src="docs/screenshots/en/desktop-gallery.jpg" width="300"> | <img src="docs/screenshots/en/tablet-gallery.jpg" width="200"> | <img src="docs/screenshots/en/mobile-gallery.jpg" width="130"> |
+| Lightbox | <img src="docs/screenshots/en/desktop-lightbox.jpg" width="300"> | <img src="docs/screenshots/en/tablet-lightbox.jpg" width="200"> | <img src="docs/screenshots/en/mobile-lightbox.jpg" width="130"> |
 
-- Rss feed integration
-  Get news and webpage content (Rss) and load local overriding css and styles.
+Light theme: <img src="docs/screenshots/en/desktop-detail-light.jpg" width="420">
 
-- Tumblr integration
-  Get images and articles from marvel account by tag from tumblr API.
+> The Tumblr gallery is not shown in the screenshots on purpose: it displays other people's posts.
 
-- Wikia integration
-  Get webpage (Wikia) and display loading local overriding css and styles.
+## Features
 
-- Goodlooking UI design with some Libraries.
+| Feature | Source | Notes |
+| --- | --- | --- |
+| Wiki search + character detail | Marvel Database on Fandom (MediaWiki API) | Structured detail view, see below |
+| Voice search | Web Speech API | Mic button, EN/ES recognition toggle, fuzzy fallback ("spiderman" finds "Spider-Man"). Chrome, Edge, Safari |
+| Read aloud | `speechSynthesis` | "Listen" reads the character summary |
+| News | Any RSS feed through [rss2json](https://rss2json.com) | Default: CBR comics feed |
+| Gallery by tag | Tumblr API v2 `/tagged` | Global tag search like `tumblr.com/tagged/marvel`, with "load more". Optional, needs only an API key |
+| English / Spanish | Built-in i18n | Auto-detected, switch in the header. Wiki/news/Tumblr content stays in its original language |
+| Light / dark / auto theme | CSS variables + `localStorage` | No flash on load |
+| Responsive | CSS grid, `clamp()`, safe areas | Bottom tab bar on phones, sticky section nav, back-to-top |
 
-- Use of Xamarin.Essentials.
+**Removed vs. the Xamarin app:** the Marvel Developer API (discontinued). Character data now comes from the wiki.
 
-Some libraries used:
+### Character detail view
 
-- Newtonsoft.Json
-- CarouselView.FormsPlugin.AllowViewModels
-- DLToolkit.Forms.Controls.FlowListView
-- HtmlAgilityPack
-- RestSharp
-- Xam.Plugin.Connectivity
-- Xam.Plugins.Forms.ImageCircle
-- Xamanimation
-- Xamarin.Essentials
-- Xamarin.FFImageLoading.Forms*
+The Fandom article is parsed (`parseArticle` in [`src/services/wiki.js`](src/services/wiki.js)) instead of dumped as HTML:
 
-Some proyects i got ideas or transform to PCL for use with Xamarin.Forms:
+- **Hero:** cover (click to enlarge), name in comic font, alias, key facts, actions (listen, share, open source).
+- **Quote** as a speech bubble and **summary** as a comic narration box (Comic Neue; titles in Bangers, both bundled via `@fontsource`).
+- **Profile:** the infobox in collapsible cards, sticky side panel on desktop.
+- **Sections** (History, Personality…) as accordions with reading time, "expand all" and a sticky section nav with scroll-spy.
+- **Gallery:** every article image becomes a thumbnail card tagged with its section. Click for a lightbox: arrows/keys/swipe, zoom, thumbnail strip, link to the original.
+- **Links** (See Also, external) as cards. Footnote lists are dropped. Fandom's "power grid" is redrawn as stat bars.
 
-- Xam.Rss based on https://github.com/codehollow/FeedReader
-- Xam.Marvelous based on https://github.com/TylerBrinks/Marvelous
-- Xam.Wikia based on https://github.com/fablecode/wikia
+Shortcuts: `/` focuses the search, `Esc` closes the lightbox, `←` `→` change image.
 
-More information:
+## Quick start
 
-Remember, **this project is a example for using Xamarin.Forms in a real app, not for comercial use.**
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # vitest (no network)
+npm run build      # output in dist/
+npm run preview    # serve dist/
+```
 
-If you want to download and compile, you must register and request API keys for 
-the APIs of tumblr and marvel here:
+Requires Node 18+.
 
-- Marvel API: https://developer.marvel.com/
-- Tumblr API: https://www.tumblr.com/developers
+## Configuration
 
-And include into AppResources.resx for execute app with visual studio 2018.
+Copy `.env.example` to `.env.local`. Everything is optional.
 
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `VITE_TUMBLR_API_KEY` | empty | Tumblr OAuth **consumer key** (not the secret). Enables the gallery. See [docs/TUMBLR_APP.md](docs/TUMBLR_APP.md) |
+| `VITE_TUMBLR_BLOG` | empty | Public blog shown when the tag box is empty (`name`, `name.tumblr.com` or custom domain) |
+| `VITE_WIKI_URL` | `https://marvel.fandom.com` | Any MediaWiki/Fandom site |
+| `VITE_RSS_URL` | `https://www.cbr.com/feed/category/comics/` | News feed |
+| `VITE_BASE` | `/` | Public base path (CI sets `/<repo>/`) |
 
+`VITE_*` values are bundled into the public JavaScript. A Tumblr consumer key is public by design for read-only use; never put a secret here. `.env*` files are git-ignored.
+
+## Deploy (GitHub Pages)
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) tests, builds and publishes `dist/` on every push to `main`/`master`.
+
+1. **Settings → Pages → Source: GitHub Actions.**
+2. Optional (Tumblr gallery), **Settings → Secrets and variables → Actions**: secret `TUMBLR_API_KEY`, variable `TUMBLR_BLOG`. Re-run the workflow after changing them: values are baked in at build time.
+
+The site is served at `https://<user>.github.io/<repo>/`. The build copies `index.html` to `404.html` so deep links (`/wiki/Spider-Man`) survive a reload. Other hosts: build without `VITE_BASE` and add an SPA rewrite to `index.html`.
+
+## Regenerating the screenshots
+
+```bash
+npm run build && npm run screenshots   # needs Chrome (or Playwright's Chromium) and network
+```
+
+Output goes to `docs/screenshots/<lang>/`. Speech recognition is mocked so the mic flow can be shown headless.
+
+## Project layout and docs
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): modules, data flow, article parser, i18n, theme, deploy.
+- [docs/TUMBLR_APP.md](docs/TUMBLR_APP.md): values for registering the Tumblr app.
+- [CLAUDE.md](CLAUDE.md): notes for AI coding assistants working on this repo.
+
+## Mapping from the Xamarin app
+
+| Xamarin | Vue |
+| --- | --- |
+| `Xam.Wikia` + `WikiaApiService` | `src/services/wiki.js` |
+| `Xam.Rss` + `LoadRss` | `src/services/rss.js`, `composables/useNews.js` |
+| `Xam.Tumblr` + `TumblrApiService` | `src/services/tumblr.js` |
+| `Xam.Marvelous` + `MarvelApiService` | removed |
+| `MainViewModel` (singleton) | composables + per-view state |
+| `Views/*.xaml` | `src/views/*.vue`, `src/components/*.vue` |
+| `Connectivity` plugin | `composables/useOnline.js` |
+| WebView with local CSS overrides | parsed + sanitized HTML, comic styles in `assets/detail.css` |
+
+## Known limits
+
+- News go through a third-party converter (rss2json, free-tier rate limits).
+- Fandom pages can be large (some reach ~1 MB of HTML).
+- Tumblr tag search returns 20 posts per call across all post types; only posts with images are shown, so a page can have few (use "Load more").
+
+## Credits and licensing
+
+- Article text and images: [Marvel Database](https://marvel.fandom.com) contributors, CC-BY-SA; images are © their owners.
+- Fonts: [Bangers](https://fonts.google.com/specimen/Bangers) and [Comic Neue](https://fonts.google.com/specimen/Comic+Neue), SIL Open Font License.
+- Libraries: Vue, vue-router, Vite, DOMPurify, Vitest, Playwright.
+- No license file has been added to this repository yet.
