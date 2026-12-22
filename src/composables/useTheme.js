@@ -1,12 +1,12 @@
 /**
- * Theme mode: 'auto' (follow the OS) | 'light' | 'dark'. Persisted in localStorage.
+ * Theme mode: 'auto' (follow the OS) | 'light' | 'dark' | 'ironman' (dark red and gold). Persisted in localStorage.
  * Applied as <html data-theme>; 'auto' removes the attribute so CSS falls back to prefers-color-scheme.
  * index.html applies the saved value before first paint to avoid a flash.
  */
 import { ref, watchEffect } from 'vue'
 
 const KEY = 'pepper-theme'
-const ORDER = ['auto', 'light', 'dark']
+const ORDER = ['auto', 'light', 'dark', 'ironman']
 
 const read = () => {
   try {
@@ -25,7 +25,7 @@ function apply(m) {
   if (m === 'auto') root.removeAttribute('data-theme')
   else root.setAttribute('data-theme', m)
   const dark = m === 'dark' || (m === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f1117' : '#f5f6fa')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', m === 'ironman' ? '#1c0a0b' : dark ? '#0f1117' : '#f5f6fa')
 }
 
 let started = false

@@ -8,17 +8,19 @@ src/
 ├── App.vue                 shell: top bar (brand, theme/language toggles, search, tabs), banner, page, footer
 ├── router/index.js         routes (lazy views), base path from Vite
 ├── views/                  one file per route
-│   ├── HomeView            hero + news grid
+│   ├── ChatView            home: rule-based Pepper chat
+│   ├── HomeView            /news: hero + RSS grid, infinite scroll
 │   ├── NewsView            news detail (reads the cached feed)
 │   ├── WikiView            character detail (the big one)
 │   ├── GalleryView         Tumblr tag gallery
 │   └── NotFoundView
 ├── components/             SearchBox, Lightbox, GalleryGrid, FactsPanel, NewsCard, toggles, states
-├── composables/            useAsync, useNews, useTheme, useVoice, useRecent, useOnline, useDebounced
+├── composables/            useAsync, useNews, useTheme, useVoice, useRecent, useOnline, useDebounced, useChat, useNavHistory, useTranslate
 ├── services/               all network + parsing (no UI)
 │   ├── wiki.js             Fandom/MediaWiki: search, article, clean, parse
 │   ├── rss.js              RSS via rss2json
 │   ├── tumblr.js           Tumblr API v2
+│   ├── chat.js             intent detection for the chat
 │   ├── config.js, http.js
 ├── i18n/                   en.js, es.js, index.js (tiny reactive i18n)
 └── assets/                 main.css (layout, theme vars), detail.css (comic look, detail page, lightbox)
@@ -53,11 +55,11 @@ getArticle(title)
 
 ## Cross-cutting pieces
 
-- **i18n** (`src/i18n`): two locales, reactive `locale` ref, `t(key, params)`; unknown keys return the key, so services can throw i18n keys as error messages (`err.tumblr.404`) and views show `t(error)`. Locale comes from `localStorage`, else `navigator.language`. A test checks both languages have identical keys and placeholders. Article text, news and Tumblr content are not translated.
-- **Theme** (`useTheme`): `auto | light | dark`. CSS variables on `:root`; `data-theme` forces a mode, no attribute follows the OS. An inline script in `index.html` applies the saved value before first paint.
+- **i18n** (`src/i18n`): two locales, reactive `locale` ref, `t(key, params)`; unknown keys return the key, so services can throw i18n keys as error messages (`err.tumblr.404`) and views show `t(error)`. Locale comes from `localStorage`, else `navigator.language`. A test checks both languages have identical keys and placeholders. Article text, news and Tumblr content are only translated on demand (`useTranslate`, Chrome `Translator` API).
+- **Theme** (`useTheme`): `auto | light | dark | ironman`. CSS variables on `:root`; `data-theme` forces a mode, no attribute follows the OS. An inline script in `index.html` applies the saved value before first paint.
 - **Voice** (`useVoice`): Web Speech API for input (recognition language EN/ES toggle, default EN because wiki names are English) and "listen" (speech synthesis). Both feature-detected.
 - **Lightbox**: teleported to `<body>`, keyboard/swipe/zoom, focus restored on close. Shared by the wiki gallery and the Tumblr gallery through `GalleryGrid`.
-- **Responsive**: CSS grid with `clamp()`. At ≤720 px the tabs become a bottom bar and the top bar scrolls away; the section nav becomes the sticky element. Do not put `backdrop-filter` on `.topbar` at that size: it would become the containing block of the fixed tab bar.
+- **Responsive**: CSS grid with `clamp()`. The tabs are a fixed bottom bar at every width. At ≤720 px the top bar scrolls away and the section nav becomes the sticky element.
 
 ## Build and deploy
 

@@ -5,8 +5,6 @@ export default {
     retry: 'Reintentar',
     loading: 'Cargando',
     home: 'Inicio',
-    backHome: '← Inicio',
-    backNews: '← Noticias',
     showMore: 'Mostrar más ({n})',
     close: 'Cerrar',
     prev: 'Anterior',
@@ -19,20 +17,25 @@ export default {
     description: 'P.E.P.P.E.R: noticias, wiki y galería del universo Marvel.',
     mainNav: 'Principal',
     brandHome: 'Inicio de P.E.P.P.E.R',
-    news: 'Noticias',
-    gallery: 'Galería',
+    news: 'RSS Marvel',
+    wiki: 'Wiki',
+    chat: 'Pepper',
+    gallery: 'Tumblr',
     offline: 'Sin conexión. Los datos pueden no actualizarse.',
+    notice: 'Proyecto personal sin ánimo de lucro para probar tecnologías. No oficial.',
     footer:
-      'Proyecto personal sin fines comerciales. Contenido: Marvel Database (Fandom, CC-BY-SA), noticias RSS y Tumblr. Marvel y sus personajes son marcas de sus propietarios.'
+      'Proyecto personal sin ánimo de lucro, hecho para probar tecnologías. No es oficial ni está afiliado a Marvel, Disney, Tumblr o ComicBook.com. Contenido: Marvel Database (Fandom, CC-BY-SA), RSS y Tumblr; marcas e imágenes son de sus propietarios.'
   },
   theme: {
     auto: 'Tema: automático',
     light: 'Tema: claro',
     dark: 'Tema: oscuro',
+    ironman: 'Tema: Iron Man',
     hint: '{label}. Pulsa para cambiar',
     autoShort: 'Auto',
     lightShort: 'Claro',
-    darkShort: 'Oscuro'
+    darkShort: 'Oscuro',
+    ironmanShort: 'Iron Man'
   },
   lang: { label: 'Idioma: {name}. Pulsa para cambiar', en: 'Inglés', es: 'Español' },
   search: {
@@ -55,12 +58,34 @@ export default {
       other: 'Error de voz.'
     }
   },
+  trail: { label: 'Migas de pan', back: 'Atrás', forward: 'Adelante', newsItem: 'Noticia' },
+  translate: { start: 'Traducir', original: 'Ver original', preparing: 'Preparando traductor… {n}%', working: 'Traduciendo… {n}%', error: 'No se pudo traducir. Prueba más tarde.' },
+  chat: {
+    hello: 'Hola, soy P.E.P.P.E.R, tu asistente de IA sobre Marvel. Pregúntame por un personaje o pídeme las noticias.',
+    greet: '¡Hola! ¿Sobre qué personaje quieres saber?',
+    howAreYou: 'Todos mis sistemas funcionan. ¿Y tú? Dime en qué te ayudo.',
+    who: 'Soy P.E.P.P.E.R, una IA asistente. Busco personajes en la wiki, traigo noticias y te llevo a la galería.',
+    help: 'Prueba con: "quién es Thor", "noticias", "galería" o "cuéntame un chiste".',
+    thanks: 'De nada. Aquí estoy.',
+    bye: '¡Hasta luego! Cuídate.',
+    joke: '¿Por qué Hulk es buen jardinero? Porque tiene el pulgar verde.',
+    unknown: 'Eso todavía no lo entiendo. Escribe "ayuda" para ver lo que sé hacer.',
+    found: 'Esto es lo que tengo sobre "{q}":',
+    notFound: 'No encuentro nada sobre "{q}". Prueba con el nombre en inglés.',
+    news: 'Las últimas noticias:',
+    gallery: 'Las fotos están en la galería:',
+    fail: 'Ahora no puedo. Prueba más tarde.',
+    typing: 'Pepper está escribiendo',
+    placeholder: 'Escribe a Pepper…',
+    send: 'Enviar',
+    suggest: { who: '¿Quién eres?', spider: 'Quién es Spider-Man', news: 'Noticias', help: 'Ayuda' }
+  },
   home: {
     titleA: 'Todo el universo Marvel,',
     titleB: 'en un solo lugar.',
     lead: 'Busca por texto o por voz, lee las últimas noticias y explora la galería de cada personaje.',
     tryLabel: 'Sugerencias',
-    news: 'Últimas noticias',
+    news: 'Noticias Marvel (RSS)',
     refresh: 'Actualizar',
     newsError: 'No se pudieron cargar las noticias'
   },
@@ -89,7 +114,7 @@ export default {
     contentNote: 'El texto del artículo viene de Marvel Database (en inglés).'
   },
   gallery: {
-    title: 'Galería',
+    title: 'Galería de Tumblr',
     disabledTitle: 'Galería Tumblr desactivada',
     disabledText: 'Define <code>VITE_TUMBLR_API_KEY</code> en <code>.env.local</code> y reinicia el servidor. Consulta el README.',
     disabledAlt: 'Mientras tanto, cada personaje de la wiki trae su propia galería en la ficha de detalle.',
@@ -118,7 +143,7 @@ export default {
     image: 'Imagen {n}'
   },
   err: {
-    feed: 'No se pudo leer el feed',
+    feed: 'Prueba más tarde.',
     wikiNotFound: 'Artículo no encontrado',
     tumblr: {
       401: 'API key de Tumblr no válida (usa la OAuth Consumer Key, no el secret).',

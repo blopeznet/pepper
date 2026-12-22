@@ -65,6 +65,9 @@ export async function searchWiki(term, { signal, limit = 8 } = {}) {
   )
 }
 
+// wiki namespaces the app can't render; other titles may contain ':' too ("Spider-Man: ...")
+const NAMESPACE = /^(category|file|template|user|special|help|talk|mediawiki|forum|module|blog|message_wall|marvel_database|[a-z_]+_talk)(:|%3A)/i
+
 /**
  * Make fandom HTML safe and usable inside the app:
  * sanitize, un-lazy images, route internal links through vue-router, drop edit links.
@@ -88,7 +91,9 @@ export function cleanArticleHtml(html) {
     if (real) img.setAttribute('src', real)
     img.removeAttribute('data-src')
     const inInfobox = Boolean(img.closest('.portable-infobox'))
-    img.setAttribute('src', upscaleThumb(img.getAttribute('src'), inInfobox ? 640 : 480))
+    // disambiguation pages show their main image across the whole column
+    const fullWidth = Boolean(img.closest('.disambiguation_main_version_image'))
+    img.setAttribute('src', upscaleThumb(img.getAttribute('src'), fullWidth ? 1200 : inInfobox ? 640 : 480))
     img.setAttribute('loading', 'lazy')
     img.setAttribute('decoding', 'async')
     img.removeAttribute('width')
@@ -106,7 +111,7 @@ export function cleanArticleHtml(html) {
   doc.querySelectorAll('a[href]').forEach((a) => {
     const href = a.getAttribute('href')
     const m = href.match(/^(?:https?:\/\/[^/]+)?\/wiki\/([^#?]+)/)
-    if (m && !m[1].includes(':')) {
+    if (m && !NAMESPACE.test(m[1])) {
       a.setAttribute('data-to', `/wiki/${m[1]}`)
       a.setAttribute('href', BASE + `/wiki/${m[1]}`)
       a.setAttribute('data-internal', '1')
@@ -127,6 +132,25 @@ const isEmpty = (el) => !textOf(el) && !el.querySelector('img, table')
 const slug = (str) => str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const LINK_SECTION = /^(see also|links and references|external links)$/i
 const JUNK_SECTION = /^(references|footnotes)$/i
+
+/**
+ * Tag article lists so the CSS can draw each item as a card (nested lists included: cards inside cards).
+ * Short flat lists get a multi-column grid; an item with a single link is clickable as a whole.
+ */
+function cardLists(node) {
+  const lists = [...(node.matches('ul, ol') ? [node] : []), ...node.querySelectorAll('ul, ol')]
+  for (const list of lists) {
+    if (list.parentElement?.closest('table')) continue
+    const items = [...list.children].filter((c) => c.matches('li'))
+    if (!items.length) continue
+    list.classList.add('card-list')
+    if (items.every((li) => !li.querySelector('ul, ol') && textOf(li).length <= 60)) list.classList.add('card-list--grid')
+    items.forEach((li) => {
+      const links = li.querySelectorAll('a[href]')
+      if (links.length === 1 && !li.querySelector('ul, ol')) li.classList.add('card-link')
+    })
+  }
+}
 
 function figureToItem(fig, label) {
   const img = fig.querySelector('img')
@@ -249,6 +273,7 @@ export function parseArticle(html) {
     pull(sec.nodes, sec.title)
     const nodes = sec.nodes.filter((n) => !isEmpty(n))
     if (!nodes.length) continue
+    nodes.forEach(cardLists)
     const body = nodes.map((n) => n.outerHTML).join('')
     out.sections.push({
       id: sec.id,

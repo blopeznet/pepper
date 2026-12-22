@@ -54,7 +54,7 @@ function observe() {
       const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
       if (hit) active.value = hit.target.id
     },
-    { rootMargin: '-110px 0px -65% 0px' }
+    { rootMargin: '-150px 0px -65% 0px' }
   )
   nav.value.forEach((n) => {
     const el = document.getElementById(n.id)
@@ -116,7 +116,6 @@ const listen = () => tts.toggle(article.value.description.slice(0, 1800), 'en-US
 </script>
 
 <template>
-  <RouterLink to="/" class="back">{{ t('common.backHome') }}</RouterLink>
   <LoadingSpinner v-if="loading" />
   <StateMessage
     v-else-if="error"
@@ -142,7 +141,7 @@ const listen = () => tts.toggle(article.value.description.slice(0, 1800), 'en-US
         <p class="hero-d__kicker">{{ article.universe || 'Marvel Database' }}</p>
         <h1 class="comic-title">{{ article.name }}</h1>
         <p v-if="article.alias && article.alias !== article.name" class="hero-d__alias">{{ article.alias }}</p>
-        <ul v-if="highlights.length" class="hero-d__chips">
+        <ul v-if="highlights.length" class="hero-d__chips" data-tr>
           <li v-for="h in highlights" :key="h.label">
             <small>{{ h.label }}</small>
             <b>{{ h.text }}</b>
@@ -174,13 +173,13 @@ const listen = () => tts.toggle(article.value.description.slice(0, 1800), 'en-US
     <div class="detail__grid">
       <aside v-if="article.facts.length" id="facts" class="detail__side">
         <h2 class="comic-sub side-title">{{ t('wiki.facts') }}</h2>
-        <FactsPanel :groups="article.facts" :open-first="true" />
+        <FactsPanel data-tr :groups="article.facts" :open-first="true" />
       </aside>
 
       <div class="detail__main">
         <p class="note">{{ t('wiki.contentNote') }}</p>
-        <blockquote v-if="article.quote" class="bubble" v-html="article.quote" />
-        <div v-if="article.lead" class="lead-box comic-text" :data-label="t('wiki.summaryBadge')" v-html="article.lead" />
+        <blockquote v-if="article.quote" class="bubble" data-tr v-html="article.quote" />
+        <div v-if="article.lead" class="lead-box comic-text" data-tr :data-label="t('wiki.summaryBadge')" v-html="article.lead" />
 
         <div v-if="article.sections.length" class="sec-head">
           <h2 class="comic-sub">{{ t('wiki.details') }}</h2>
@@ -197,10 +196,10 @@ const listen = () => tts.toggle(article.value.description.slice(0, 1800), 'en-US
           @toggle="setOpen(s.id, $event.target.open)"
         >
           <summary>
-            <span class="comic-sub">{{ secTitle(s) }}</span>
+            <span class="comic-sub" :data-tr="s.key ? null : ''">{{ secTitle(s) }}</span>
             <small>{{ t('wiki.minutes', { n: s.minutes }) }}</small>
           </summary>
-          <div class="prose wiki" v-html="s.html" />
+          <div class="prose wiki" data-tr v-html="s.html" />
         </details>
 
         <section v-if="article.gallery.length" id="gallery" class="block">
@@ -210,7 +209,7 @@ const listen = () => tts.toggle(article.value.description.slice(0, 1800), 'en-US
 
         <section v-if="article.links.length" id="links" class="block">
           <h2 class="comic-sub">{{ t('wiki.links') }}</h2>
-          <ul class="links">
+          <ul class="links" data-tr>
             <li v-for="l in article.links" :key="l.href + l.label">
               <RouterLink v-if="l.internal" :to="l.href">{{ l.label }}</RouterLink>
               <a v-else :href="l.href" target="_blank" rel="noopener noreferrer">

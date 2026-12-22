@@ -1,7 +1,7 @@
 // Pure-logic tests for the service layer: wiki cleaning/parsing, RSS helpers, Tumblr mapping. No network.
 import { describe, it, expect } from 'vitest'
 import { splitTitle, cleanArticleHtml, upscaleThumb, parseArticle } from '../src/services/wiki'
-import { firstImage, stripHtml } from '../src/services/rss'
+import { firstImage, stripHtml, pageUrl } from '../src/services/rss'
 import { titleFromUrl, blogIdentifier, postsToItems } from '../src/services/tumblr'
 
 describe('wiki', () => {
@@ -158,5 +158,23 @@ describe('tumblr', () => {
   it('builds title from post url', () => {
     expect(titleFromUrl('https://b.tumblr.com/post/1/iron-man-returns')).toBe('Iron man returns')
     expect(titleFromUrl('')).toBe('')
+  })
+})
+
+describe('parseArticle card lists', () => {
+  it('tags lists and nested lists, not table ones', () => {
+    const html =
+      '<h2>Powers</h2><ul><li><a href="/a">A</a></li><li>B<ul><li>C</li></ul></li></ul><table><tbody><tr><td><ul><li>D</li></ul></td></tr></tbody></table>'
+    const out = parseArticle(html).sections[0].html
+    expect(out.match(/class="card-list/g)).toHaveLength(2)
+    expect(out.match(/class="card-link"/g)).toHaveLength(1)
+  })
+})
+
+describe('pageUrl', () => {
+  it('adds paged only from page 2', () => {
+    expect(pageUrl('https://x.com/feed/', 1)).toBe('https://x.com/feed/')
+    expect(pageUrl('https://x.com/feed/', 2)).toBe('https://x.com/feed/?paged=2')
+    expect(pageUrl('https://x.com/?feed=rss', 3)).toBe('https://x.com/?feed=rss&paged=3')
   })
 })

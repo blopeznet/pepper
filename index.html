@@ -10,7 +10,7 @@
       // apply saved theme before first paint (no flash)
       try {
         var t = localStorage.getItem('pepper-theme')
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
+        if (t === 'light' || t === 'dark' || t === 'ironman') document.documentElement.setAttribute('data-theme', t)
       } catch (e) {}
     </script>
     <title>P.E.P.P.E.R</title>

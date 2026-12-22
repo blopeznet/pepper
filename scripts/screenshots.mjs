@@ -63,6 +63,13 @@ async function capture(browser, lang, device, extra = {}) {
   const shot = (n) => page.screenshot({ path: `${dir}/${device}-${n}.jpg`, type: 'jpeg', quality: 78 })
 
   await page.goto(BASE)
+  for (const key of [0, 1]) {
+    await page.locator('.chat__chips button').nth(key).click()
+    await wait(3000)
+  }
+  await shot('chat')
+
+  await page.goto(BASE + '/news')
   await page.waitForSelector('.card', { timeout: 20000 })
   await page.waitForLoadState('networkidle').catch(() => {})
   await shot('home')
@@ -107,6 +114,14 @@ try {
   await page.waitForSelector('.detail', { timeout: 30000 })
   await wait(2000)
   await page.screenshot({ path: `${OUT}/en/desktop-detail-light.jpg`, type: 'jpeg', quality: 78 })
+  // Iron Man theme (desktop, English)
+  const iron = await browser.newContext({ ...DEVICES.desktop })
+  await iron.addInitScript(() => { localStorage.setItem('pepper-theme', 'ironman'); localStorage.setItem('pepper-lang', 'en') })
+  const ip = await iron.newPage()
+  await ip.goto(BASE + CHAR)
+  await ip.waitForSelector('.detail', { timeout: 30000 })
+  await wait(2000)
+  await ip.screenshot({ path: `${OUT}/en/desktop-ironman.jpg`, type: 'jpeg', quality: 78 })
   await browser.close()
   console.log('screenshots saved in', OUT)
 } finally {

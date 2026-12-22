@@ -20,8 +20,8 @@ const fmt = (d) => {
     </div>
     <div class="card__body">
       <time v-if="item.date" class="card__meta">{{ fmt(item.date) }}</time>
-      <h3 class="card__title">{{ item.title }}</h3>
-      <p class="card__text">{{ item.summary }}</p>
+      <h3 class="card__title" data-tr>{{ item.title }}</h3>
+      <p class="card__text" data-tr>{{ item.summary }}</p>
     </div>
   </RouterLink>
 </template>

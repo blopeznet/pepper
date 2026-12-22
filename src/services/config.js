@@ -3,7 +3,8 @@ const env = import.meta.env
 
 export const config = {
   wikiUrl: (env.VITE_WIKI_URL || 'https://marvel.fandom.com').replace(/\/$/, ''),
-  rssUrl: env.VITE_RSS_URL || 'https://www.cbr.com/feed/category/comics/',
+  rssUrl: env.VITE_RSS_URL || 'https://comicbook.com/category/marvel/feed/',
+  rss2jsonKey: env.VITE_RSS2JSON_KEY || '',
   tumblrKey: env.VITE_TUMBLR_API_KEY || '',
   tumblrBlog: env.VITE_TUMBLR_BLOG || ''
 }

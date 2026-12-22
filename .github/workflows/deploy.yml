@@ -34,6 +34,7 @@ jobs:
           # optional, bundled into the public JS (consumer key only, never the secret)
           VITE_TUMBLR_API_KEY: ${{ secrets.TUMBLR_API_KEY }}
           VITE_TUMBLR_BLOG: ${{ vars.TUMBLR_BLOG }}
+          VITE_RSS2JSON_KEY: ${{ secrets.RSS2JSON_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

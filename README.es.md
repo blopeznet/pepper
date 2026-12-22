@@ -2,14 +2,18 @@
 
 [🇬🇧 English](README.md) · 🇪🇸 Español
 
+> [!IMPORTANT]
+> **Proyecto personal sin ánimo de lucro, hecho solo para probar tecnologías.** No es un producto, no genera dinero y no es oficial: no tiene relación ni aval de Marvel, Disney, Fandom, Tumblr o ComicBook.com. Todas las marcas, textos e imágenes pertenecen a sus propietarios.
+
 **Demo en vivo: <https://blopeznet.github.io/pepper/>**
 
-Noticias de Marvel, una wiki de personajes con búsqueda por voz y una galería de fotos. Aplicación web responsive (móvil, tablet, escritorio) con tema claro/oscuro e interfaz en inglés y español, hecha con **Vue 3 + JavaScript + Vite**.
+Noticias de Marvel, una wiki de personajes con búsqueda por voz y una galería de fotos. Aplicación web responsive (móvil, tablet, escritorio) con temas claro/oscuro/Iron Man e interfaz en inglés y español, hecha con **Vue 3 + JavaScript + Vite**.
 
-Proyecto personal, sin fines comerciales, para aprender y compartir. Marvel y sus personajes pertenecen a sus propietarios. Es el port web de una app anterior en Xamarin.Forms (sigue disponible en el tag de git `xamarin-legacy`).
+Es el port web de una app anterior en Xamarin.Forms (sigue disponible en el tag de git `xamarin-legacy`).
 
 | | Escritorio | Móvil |
 |---|---|---|
+| Chat Pepper | <img src="docs/screenshots/es/desktop-chat.jpg" width="300"> | <img src="docs/screenshots/es/mobile-chat.jpg" width="130"> |
 | Inicio | <img src="docs/screenshots/es/desktop-home.jpg" width="300"> | <img src="docs/screenshots/es/mobile-home.jpg" width="130"> |
 | Búsqueda por voz | <img src="docs/screenshots/es/desktop-voice.jpg" width="300"> | <img src="docs/screenshots/es/mobile-voice.jpg" width="130"> |
 | Detalle del personaje | <img src="docs/screenshots/es/desktop-detail.jpg" width="300"> | <img src="docs/screenshots/es/mobile-detail.jpg" width="130"> |
@@ -17,18 +21,24 @@ Proyecto personal, sin fines comerciales, para aprender y compartir. Marvel y su
 | Galería en tarjetas | <img src="docs/screenshots/es/desktop-gallery.jpg" width="300"> | <img src="docs/screenshots/es/mobile-gallery.jpg" width="130"> |
 | Visor de imágenes | <img src="docs/screenshots/es/desktop-lightbox.jpg" width="300"> | <img src="docs/screenshots/es/mobile-lightbox.jpg" width="130"> |
 
+Tema Iron Man: <img src="docs/screenshots/en/desktop-ironman.jpg" width="420">
+
+
 > La galería de Tumblr no aparece en las capturas a propósito: muestra publicaciones de otras personas.
 
 ## Funciones
 
 | Función | Fuente | Notas |
 | --- | --- | --- |
+| Chat Pepper (inicio) | Reglas locales, sin modelo de IA | Conversación básica, búsqueda de personajes, últimas noticias; limitado a propósito |
+| Navegación | Historial del router | Atrás/adelante, migas de pan, barra inferior tipo app (Pepper, RSS, Wiki, Tumblr) |
+| Traducir al español | `Translator` integrado de Chrome | En el propio equipo, Chrome de escritorio 138+, botón visible con la interfaz en español |
 | Búsqueda en la wiki y detalle de personaje | Marvel Database en Fandom (API MediaWiki) | Vista de detalle estructurada, ver abajo |
 | Búsqueda por voz | Web Speech API | Botón de micrófono, idioma de reconocimiento EN/ES, búsqueda difusa ("spiderman" encuentra "Spider-Man"). Chrome, Edge, Safari |
 | Lectura en voz alta | `speechSynthesis` | "Escuchar" lee el resumen del personaje |
-| Noticias | Cualquier feed RSS vía [rss2json](https://rss2json.com) | Por defecto: feed de cómics de CBR |
+| Noticias | Cualquier feed RSS vía [rss2json](https://rss2json.com) | Por defecto: feed Marvel de ComicBook.com, scroll infinito |
 | Galería por tag | Tumblr API v2 `/tagged` | Búsqueda global como `tumblr.com/tagged/marvel`, con "cargar más". Opcional, solo necesita una API key |
-| Inglés / español | i18n propio | Detección automática, selector en la cabecera. El contenido de wiki, noticias y Tumblr se queda en su idioma original |
+| Inglés / español | i18n propio | Detección automática, selector en la cabecera. El contenido de wiki, noticias y Tumblr llega en inglés y se puede traducir |
 | Tema claro / oscuro / auto | Variables CSS + `localStorage` | Sin parpadeo al cargar |
 | Responsive | CSS grid, `clamp()`, safe areas | Barra de pestañas inferior en móvil, navegación de secciones fija, volver arriba |
 
@@ -68,7 +78,8 @@ Copia `.env.example` a `.env.local`. Todo es opcional.
 | `VITE_TUMBLR_API_KEY` | vacío | **Consumer key** OAuth de Tumblr (no el secret). Activa la galería. Ver [docs/TUMBLR_APP.md](docs/TUMBLR_APP.md) |
 | `VITE_TUMBLR_BLOG` | vacío | Blog público que se muestra con el tag vacío (`nombre`, `nombre.tumblr.com` o dominio propio) |
 | `VITE_WIKI_URL` | `https://marvel.fandom.com` | Cualquier wiki MediaWiki/Fandom |
-| `VITE_RSS_URL` | `https://www.cbr.com/feed/category/comics/` | Feed de noticias |
+| `VITE_RSS_URL` | `https://comicbook.com/category/marvel/feed/` | Feed de noticias |
+| `VITE_RSS2JSON_KEY` | vacío | Clave opcional de rss2json, evita el límite al hacer scroll en noticias |
 | `VITE_BASE` | `/` | Ruta base pública (el CI usa `/<repo>/`) |
 
 Los valores `VITE_*` se incluyen en el JavaScript público. La consumer key de Tumblr es pública por diseño en modo solo lectura; nunca pongas aquí un secret. Los archivos `.env*` están en `.gitignore`.
@@ -111,6 +122,7 @@ Salen en `docs/screenshots/<idioma>/`. El reconocimiento de voz está simulado p
 
 ## Límites conocidos
 
+- El botón "Traducir" (interfaz en español) requiere Chrome de escritorio 138+ (traductor integrado).
 - Las noticias pasan por un conversor de terceros (rss2json, con límites en el plan gratuito).
 - Las páginas de Fandom pueden ser grandes (algunas llegan a ~1 MB de HTML).
 - La búsqueda por tag de Tumblr devuelve 20 posts por llamada de cualquier tipo; solo se muestran los que tienen imágenes, así que una página puede traer pocas (usa "Cargar más").

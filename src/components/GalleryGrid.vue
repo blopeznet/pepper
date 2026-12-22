@@ -28,8 +28,8 @@ defineExpose({ openAt: (i) => (index.value = i) })
           <img :src="it.thumb" :alt="it.caption || title" loading="lazy" decoding="async" />
         </span>
         <span class="shot-card__body">
-          <span v-if="it.tag" class="shot-card__tag">{{ it.tag }}</span>
-          <span v-if="it.caption" class="shot-card__cap">{{ it.caption }}</span>
+          <span v-if="it.tag" class="shot-card__tag" :data-tr="/^[#@]/.test(it.tag) ? null : ''">{{ it.tag }}</span>
+          <span v-if="it.caption" class="shot-card__cap" data-tr>{{ it.caption }}</span>
         </span>
       </button>
     </div>
