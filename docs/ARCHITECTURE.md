@@ -55,7 +55,7 @@ getArticle(title)
 
 ## Cross-cutting pieces
 
-- **i18n** (`src/i18n`): two locales, reactive `locale` ref, `t(key, params)`; unknown keys return the key, so services can throw i18n keys as error messages (`err.tumblr.404`) and views show `t(error)`. Locale comes from `localStorage`, else `navigator.language`. A test checks both languages have identical keys and placeholders. Article text, news and Tumblr content are only translated on demand (`useTranslate`, Chrome `Translator` API).
+- **i18n** (`src/i18n`): two locales, reactive `locale` ref, `t(key, params)`; unknown keys return the key, so services can throw i18n keys as error messages (`err.tumblr.404`) and views show `t(error)`. Locale comes from `localStorage`, else `navigator.language`. A test checks both languages have identical keys and placeholders. Article text, news and Tumblr content are only translated on demand (`useTranslate`: Chrome `Translator` or Google's unofficial endpoint).
 - **Theme** (`useTheme`): `auto | light | dark | ironman`. CSS variables on `:root`; `data-theme` forces a mode, no attribute follows the OS. An inline script in `index.html` applies the saved value before first paint.
 - **Voice** (`useVoice`): Web Speech API for input (recognition language EN/ES toggle, default EN because wiki names are English) and "listen" (speech synthesis). Both feature-detected.
 - **Lightbox**: teleported to `<body>`, keyboard/swipe/zoom, focus restored on close. Shared by the wiki gallery and the Tumblr gallery through `GalleryGrid`.

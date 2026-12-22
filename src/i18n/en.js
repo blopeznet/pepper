@@ -59,7 +59,7 @@ export default {
     }
   },
   trail: { label: 'Breadcrumbs', back: 'Back', forward: 'Forward', newsItem: 'Story' },
-  translate: { start: 'Translate', original: 'Show original', preparing: 'Preparing translator… {n}%', working: 'Translating… {n}%', error: 'Could not translate. Try again later.' },
+  translate: { start: 'Translate to Spanish', original: 'Show original', working: 'Translating… {n}%', error: 'Could not translate. Try again later.' },
   chat: {
     hello: 'Hi, I am P.E.P.P.E.R, your Marvel AI assistant. Ask me about a character or ask for the news.',
     greet: 'Hello! Which character do you want to know about?',

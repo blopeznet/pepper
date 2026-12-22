@@ -59,7 +59,7 @@ export default {
     }
   },
   trail: { label: 'Migas de pan', back: 'Atrás', forward: 'Adelante', newsItem: 'Noticia' },
-  translate: { start: 'Traducir', original: 'Ver original', preparing: 'Preparando traductor… {n}%', working: 'Traduciendo… {n}%', error: 'No se pudo traducir. Prueba más tarde.' },
+  translate: { start: 'Traducir', original: 'Ver original', working: 'Traduciendo… {n}%', error: 'No se pudo traducir. Prueba más tarde.' },
   chat: {
     hello: 'Hola, soy P.E.P.P.E.R, tu asistente de IA sobre Marvel. Pregúntame por un personaje o pídeme las noticias.',
     greet: '¡Hola! ¿Sobre qué personaje quieres saber?',

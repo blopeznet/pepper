@@ -32,7 +32,7 @@ Tema Iron Man: <img src="docs/screenshots/en/desktop-ironman.jpg" width="420">
 | --- | --- | --- |
 | Chat Pepper (inicio) | Reglas locales, sin modelo de IA | Conversación básica, búsqueda de personajes, últimas noticias; limitado a propósito |
 | Navegación | Historial del router | Atrás/adelante, migas de pan, barra inferior tipo app (Pepper, RSS, Wiki, Tumblr) |
-| Traducir al español | `Translator` integrado de Chrome | En el propio equipo, Chrome de escritorio 138+, botón visible con la interfaz en español |
+| Traducir al español | `Translator` de Chrome o Google Translate | Funciona en cualquier navegador |
 | Búsqueda en la wiki y detalle de personaje | Marvel Database en Fandom (API MediaWiki) | Vista de detalle estructurada, ver abajo |
 | Búsqueda por voz | Web Speech API | Botón de micrófono, idioma de reconocimiento EN/ES, búsqueda difusa ("spiderman" encuentra "Spider-Man"). Chrome, Edge, Safari |
 | Lectura en voz alta | `speechSynthesis` | "Escuchar" lee el resumen del personaje |
@@ -122,7 +122,7 @@ Salen en `docs/screenshots/<idioma>/`. El reconocimiento de voz está simulado p
 
 ## Límites conocidos
 
-- El botón "Traducir" (interfaz en español) requiere Chrome de escritorio 138+ (traductor integrado).
+- "Traducir" usa el traductor integrado de Chrome si el modelo ya está instalado; si no, envía el texto de la página al endpoint no oficial de Google, que puede dejar de funcionar.
 - Las noticias pasan por un conversor de terceros (rss2json, con límites en el plan gratuito).
 - Las páginas de Fandom pueden ser grandes (algunas llegan a ~1 MB de HTML).
 - La búsqueda por tag de Tumblr devuelve 20 posts por llamada de cualquier tipo; solo se muestran los que tienen imágenes, así que una página puede traer pocas (usa "Cargar más").

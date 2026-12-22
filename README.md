@@ -34,7 +34,7 @@ Iron Man theme: <img src="docs/screenshots/en/desktop-ironman.jpg" width="420">
 | --- | --- | --- |
 | Pepper chat (home) | Local rules, no AI model | Small talk, character search, latest news; limited on purpose |
 | Navigation | Router history | Back/forward, breadcrumbs, app-like bottom bar (Pepper, RSS, Wiki, Tumblr) |
-| Translate to Spanish | Chrome built-in `Translator` | On-device, desktop Chrome 138+, button shown when the UI is in Spanish |
+| Translate to Spanish | Chrome `Translator` or Google Translate | Works in any browser |
 | Wiki search + character detail | Marvel Database on Fandom (MediaWiki API) | Structured detail view, see below |
 | Voice search | Web Speech API | Mic button, EN/ES recognition toggle, fuzzy fallback ("spiderman" finds "Spider-Man"). Chrome, Edge, Safari |
 | Read aloud | `speechSynthesis` | "Listen" reads the character summary |
@@ -124,7 +124,7 @@ Output goes to `docs/screenshots/<lang>/`. Speech recognition is mocked so the m
 
 ## Known limits
 
-- The "Translate" button (UI in Spanish) needs desktop Chrome 138+ (built-in translator).
+- "Translate" uses Chrome's built-in translator when its model is installed; otherwise the page text is sent to Google's unofficial translate endpoint, which may stop working.
 - News go through a third-party converter (rss2json, free-tier rate limits).
 - Fandom pages can be large (some reach ~1 MB of HTML).
 - Tumblr tag search returns 20 posts per call across all post types; only posts with images are shown, so a page can have few (use "Load more").

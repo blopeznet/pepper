@@ -1,12 +1,12 @@
 /**
- * English -> Spanish with Chrome's built-in, on-device Translator API (desktop Chrome 138+).
+ * English -> Spanish, on demand. Uses Chrome's on-device Translator when its model is already there,
+ * otherwise Google's public (unofficial) translate endpoint, so it works in any browser.
  * Translates text nodes in place inside `[data-tr]` elements of a scope, so links and layout survive.
  * Content added later (infinite scroll, "show more") is picked up while the translation is on.
  */
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { locale } from '../i18n'
-
-export const translatorSupported = () => typeof self !== 'undefined' && 'Translator' in self
+import { createTranslator } from '../services/translate'
 
 /** Text nodes with letters inside the `[data-tr]` elements of `scope`, in document order, no repeats. */
 export function textNodes(scope) {
@@ -19,12 +19,12 @@ export function textNodes(scope) {
   return [...found]
 }
 
-// one translator per page load: creating it may download the model
 let translator
 const cache = new Map()
+const BATCH = 40
 
 export function useTranslate(selector) {
-  const status = ref('off') // off | preparing | working | on | error
+  const status = ref('off') // off | working | on | error
   const progress = ref(0)
   const originals = new Map()
   let observer
@@ -33,14 +33,17 @@ export function useTranslate(selector) {
   async function translatePending(scope, id) {
     status.value = 'working'
     const nodes = textNodes(scope).filter((n) => !originals.has(n))
-    for (const [i, node] of nodes.entries()) {
-      const source = node.nodeValue
-      const text = source.trim()
-      if (!cache.has(text)) cache.set(text, await translator.translate(text))
+    for (let i = 0; i < nodes.length; i += BATCH) {
+      const batch = nodes.slice(i, i + BATCH)
+      const missing = [...new Set(batch.map((n) => n.nodeValue.trim()))].filter((text) => !cache.has(text))
+      if (missing.length) (await translator(missing)).forEach((out, j) => cache.set(missing[j], out))
       if (id !== run) return
-      originals.set(node, source)
-      node.nodeValue = source.replace(text, () => cache.get(text))
-      progress.value = Math.round(((i + 1) / nodes.length) * 100)
+      for (const node of batch) {
+        const source = node.nodeValue
+        originals.set(node, source)
+        node.nodeValue = source.replace(source.trim(), () => cache.get(source.trim()))
+      }
+      progress.value = Math.round(((i + batch.length) / nodes.length) * 100)
     }
     status.value = 'on'
   }
@@ -48,14 +51,9 @@ export function useTranslate(selector) {
   async function start() {
     const id = ++run
     progress.value = 0
-    status.value = 'preparing'
+    status.value = 'working'
     try {
-      // must be called right from the click: downloading the model needs a user gesture
-      translator ||= await self.Translator.create({
-        sourceLanguage: 'en',
-        targetLanguage: 'es',
-        monitor: (m) => m.addEventListener('downloadprogress', (e) => (progress.value = Math.round(e.loaded * 100)))
-      })
+      translator ||= await createTranslator()
       const scope = document.querySelector(selector)
       if (id !== run || !scope) return
       let queue = Promise.resolve()
