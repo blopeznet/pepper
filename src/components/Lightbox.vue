@@ -45,6 +45,16 @@ function onUp(e) {
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) dx < 0 ? next() : prev()
 }
 
+// in fit mode the <img> box fills the stage: a click on the empty margin closes, on the picture zooms
+function onImageClick(e) {
+  const { clientWidth: w, clientHeight: h, naturalWidth: nw, naturalHeight: nh } = e.target
+  if (!zoomed.value && nw && nh) {
+    const scale = Math.min(w / nw, h / nh)
+    if (Math.abs(e.offsetX - w / 2) > (nw * scale) / 2 || Math.abs(e.offsetY - h / 2) > (nh * scale) / 2) return close()
+  }
+  zoomed.value = !zoomed.value
+}
+
 const preload = (i) => {
   const it = props.items[(i + props.items.length) % props.items.length]
   if (it) new Image().src = it.full || it.thumb
@@ -115,7 +125,7 @@ onBeforeUnmount(() => {
           :alt="current.caption || ''"
           draggable="false"
           @load="loaded = true"
-          @click="zoomed = !zoomed"
+          @click="onImageClick"
           @pointerdown="onDown"
           @pointerup="onUp"
         />
